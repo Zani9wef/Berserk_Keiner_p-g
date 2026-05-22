@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti, Gran Guerrero - Berserk Tribute</title>
+
+
+    <style>
+        /* --- ESTÉTICA MEJORADA DE BERSERK (ENFOQUE EN EL MANGA DE FONDO) --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #0b0b0b;
+    color: #ffffff;
+    font-family: 'Georgia', serif;
+    overflow-x: hidden;
+    
+    /* FONDO TOTALMENTE VISIBLE: Quitamos la capa negra pesada */
+    background-image: url('fondo-manga.png');
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    image-rendering: high-quality;
+}
+
+/* --- CONTENEDOR PRINCIPAL EXTENSO --- */
+.container {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 60px;
+    padding: 30px;
+    border-radius: 8px;
+    /* Efecto cristal oscuro para el título para que flote sobre el manga */
+    background: rgba(11, 11, 11, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+h1 {
+    font-size: 3.5rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0px 0px 15px rgba(255, 0, 0, 0.7); /* Destello Berserker */
+    margin-bottom: 15px;
+}
+
+.subtitulo {
+    font-style: italic;
+    color: #ccc;
+    font-size: 1.2rem;
+}
+
+/* --- SECCIONES TRANSÍTICAS (CARTA CON EFECTO VIDRIO ESMERILADO) --- */
+section {
+    /* Fondo semi-transparente que deja intuir las siluetas del manga por detrás */
+    background: rgba(15, 15, 15, 0.82); 
+    /* Desenfoque de fondo premium para aislar el texto del ruido de las viñetas */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 40px;
+    margin-bottom: 50px;
+    border-radius: 8px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: #fff;
+    border-left: 5px solid #cc0000; /* Detalle rojo sangre intenso */
+    padding-left: 15px;
+    letter-spacing: 1px;
+}
+
+p {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    margin-bottom: 20px;
+    text-align: justify;
+    color: #e5e5e5;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8); /* Asegura legibilidad perfecta */
+}
+
+/* --- INTERFAZ DE MÚSICA INTERACTIVA --- */
+.playlist-container {
+    text-align: center;
+}
+.cancion-btn {
+    background: rgba(30, 30, 30, 0.9);
+    color: #ddd;
+    border: 1px solid #444;
+    padding: 14px 20px;
+    margin: 8px 5px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 340px;
+    text-align: left;
+}
+.cancion-btn:hover, .cancion-btn.active {
+    background: #cc0000;
+    color: #fff;
+    border-color: #ff0000;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+    transform: translateY(-2px);
+}
+.audio-player {
+    margin-top: 25px;
+    width: 100%;
+    filter: invert(90%); /* Integra estéticamente el reproductor al modo oscuro */
+}
+
+/* --- GALERÍA DE RECUERDOS MEJORADA --- */
+.galeria-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 25px;
+}
+@media(max-width: 600px) {
+    .galeria-grid { grid-template-columns: 1fr; }
+}
+.item-galeria {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.item-galeria img, .item-galeria video {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    filter: grayscale(15%); /* Mantiene el tono del manga pero deja ver sus colores */
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+.item-galeria img:hover {
+    filter: grayscale(0%);
+    transform: scale(1.02);
+}
+.item-galeria p {
+    font-size: 0.95rem;
+    color: #aaa;
+    margin-top: 15px;
+    text-align: center;
+    font-style: italic;
+}
+
+/* --- MASCOTA DIGITAL CHIBI BERSERKER --- */
+#chibi-container {
+    position: fixed;
+    bottom: 50px;
+    right: 50px;
+    z-index: 10000;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.1s ease;
+}
+.chibi-sprite {
+    width: 130px; 
+    height: 130px;
+    background-image: url('chibi-guts.gif'); 
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: drop-shadow(0px 5px 10px rgba(0,0,0,0.7));
+}
+.chibi-bubble {
+    position: absolute;
+    bottom: 140px;
+    right: -10px;
+    background: #ffffff;
+    color: #000000;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-family: sans-serif;
+    font-weight: 500;
+    width: 240px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    display: block;
+    pointer-events: none;
+}
+.chibi-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    right: 60px;
+    border-width: 10px 10px 0;
+    border-style: solid;
+    border-color: #ffffff transparent;
+    display: block;
+    width: 0;
+}
+/* --- ESTÉTICA MEJORADA DE BERSERK (ENFOQUE EN EL MANGA DE FONDO) --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #0b0b0b;
+    color: #ffffff;
+    font-family: 'Georgia', serif;
+    overflow-x: hidden;
+    
+    /* FONDO TOTALMENTE VISIBLE: Quitamos la capa negra pesada */
+    background-image: url('fondo-manga.png');
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    image-rendering: high-quality;
+}
+
+/* --- CONTENEDOR PRINCIPAL EXTENSO --- */
+.container {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 60px;
+    padding: 30px;
+    border-radius: 8px;
+    /* Efecto cristal oscuro para el título para que flote sobre el manga */
+    background: rgba(11, 11, 11, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+h1 {
+    font-size: 3.5rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0px 0px 15px rgba(255, 0, 0, 0.7); /* Destello Berserker */
+    margin-bottom: 15px;
+}
+
+.subtitulo {
+    font-style: italic;
+    color: #ccc;
+    font-size: 1.2rem;
+}
+
+/* --- SECCIONES TRANSÍTICAS (CARTA CON EFECTO VIDRIO ESMERILADO) --- */
+section {
+    /* Fondo semi-transparente que deja intuir las siluetas del manga por detrás */
+    background: rgba(15, 15, 15, 0.82); 
+    /* Desenfoque de fondo premium para aislar el texto del ruido de las viñetas */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 40px;
+    margin-bottom: 50px;
+    border-radius: 8px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: #fff;
+    border-left: 5px solid #cc0000; /* Detalle rojo sangre intenso */
+    padding-left: 15px;
+    letter-spacing: 1px;
+}
+
+p {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    margin-bottom: 20px;
+    text-align: justify;
+    color: #e5e5e5;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8); /* Asegura legibilidad perfecta */
+}
+
+/* --- INTERFAZ DE MÚSICA INTERACTIVA --- */
+.playlist-container {
+    text-align: center;
+}
+.cancion-btn {
+    background: rgba(30, 30, 30, 0.9);
+    color: #ddd;
+    border: 1px solid #444;
+    padding: 14px 20px;
+    margin: 8px 5px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 340px;
+    text-align: left;
+}
+.cancion-btn:hover, .cancion-btn.active {
+    background: #cc0000;
+    color: #fff;
+    border-color: #ff0000;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+    transform: translateY(-2px);
+}
+.audio-player {
+    margin-top: 25px;
+    width: 100%;
+    filter: invert(90%); /* Integra estéticamente el reproductor al modo oscuro */
+}
+
+/* --- GALERÍA DE RECUERDOS MEJORADA --- */
+.galeria-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 25px;
+}
+@media(max-width: 600px) {
+    .galeria-grid { grid-template-columns: 1fr; }
+}
+.item-galeria {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.item-galeria img, .item-galeria video {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    filter: grayscale(15%); /* Mantiene el tono del manga pero deja ver sus colores */
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+.item-galeria img:hover {
+    filter: grayscale(0%);
+    transform: scale(1.02);
+}
+.item-galeria p {
+    font-size: 0.95rem;
+    color: #aaa;
+    margin-top: 15px;
+    text-align: center;
+    font-style: italic;
+}
+
+/* --- MASCOTA DIGITAL CHIBI BERSERKER --- */
+#chibi-container {
+    position: fixed;
+    bottom: 50px;
+    right: 50px;
+    z-index: 10000;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.1s ease;
+}
+.chibi-sprite {
+    width: 130px; 
+    height: 130px;
+    background-image: url('guts.gif.'); 
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: drop-shadow(0px 5px 10px rgba(0,0,0,0.7));
+}
+.chibi-bubble {
+    position: absolute;
+    bottom: 140px;
+    right: -10px;
+    background: #ffffff;
+    color: #000000;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-family: sans-serif;
+    font-weight: 500;
+    width: 240px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    display: block;
+    pointer-events: none;
+}
+.chibi-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    right: 60px;
+    border-width: 10px 10px 0;
+    border-style: solid;
+    border-color: #ffffff transparent;
+    display: block;
+    width: 0;
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- ENCABEZADO -->
+        <header>
+            <h1>Para ti, Guerrero</h1>
+            <p class="subtitulo">A través de este mundo caótico, te recuerdo.</p>
+        </header>
+
+        <!-- SECCIÓN 1: INTRODUCCIÓN / DECLARACIÓN -->
+        <section>
+            <h2>El eco de tu ausencia</h2>
+            <p>Al igual que en las páginas de Berserk, donde cada batalla es dura y el destino parece escrito, he notado que siempre recordaré tus gritos de te amo. Creé este espacio pensando en ti, con la estética de la historia que tanto te gusta, porque eres un guerrero y te extraño, maldita sea.</p>
+            <p>Quiero que recorras esta página con calma, que escuches las canciones aquí abajo (si te apetece) y que recuerdes todo lo que has logrado atravesar a pesar de las circunstancias.</p>
+        </section>
+
+        <!-- SECCIÓN 2: REPRODUCTOR DE MÚSICA DE BERSERK -->
+        <section class="playlist-container">
+            <h2>Música para tu alma (Elige una canción)</h2>
+            <p style="text-align: center; color: #888;">Haz clic en cualquier tema para que te acompañe mientras lees.</p>
+            
+            <!-- Botones de selección de música -->
+            <button class="cancion-btn" onclick="cambiarCancion('musica-guts.mp3', this)">⚔️ Guts Theme (Nostalgia)</button>
+            <button class="cancion-btn" onclick="cambiarCancion('musica-forces.mp3', this)">⚔️ Forces (Energía/Batalla)</button>
+            <button class="cancion-btn" onclick="cambiarCancion('musica-aria.mp3', this)">⚔️ Aria (Epico/Oscuro)</button>
+            <button class="cancion-btn" onclick="cambiarCancion('musica-Frances Limon.mp3', this)">♡ Francés Limón</button>
+            
+
+            <!-- Reproductor HTML5 oculto o visible -->
+            <audio id="reproductor-berserk" class="audio-player" controls></audio>
+        </section>
+
+        <!-- SECCIÓN 3: NUESTROS RECUERDOS (ESPACIO PARA TUS FOTOS/VIDEOS Y GIFS DEL MANGA) -->
+        <section>
+            <h2>Eres tan valiente como Guts</h2>
+            <p>Dijiste que te gusta Berserk, así que hice esta página dirigida a ti.</p>
+            
+            <div class="galeria-grid">
+                <!-- Foto de tu novio / juntos -->
+                <div class="item-galeria">
+                    <img src="Keiner.jpeg" alt="Foto de Keiner">
+                    <p>"Tu voz en mis recuerdos."</p>
+                </div>
+                <!-- Gif de Berserk -->
+                <div class="item-galeria">
+                    <img src="guts.jpeg" alt="imagen de Guts">
+                    <p>Aunque el mundo sea frío, la hoguera de los sueños sigue encendida.</p>
+                </div>
+                <!-- Espacio para Video tuyo o de él -->
+                <div class="item-galeria" style="grid-column: span 2;">
+                    <video controls>
+                        <source src="video-Keiner.mp4" type="video/mp4">
+                        Tu navegador no soporta videos.
+                    </video>
+                    <p>Un video tuyo xd.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: CARTA EXTENSA -->
+        <section>
+            <h2>No importa la distancia, ni el eclipse</h2>
+            <p>En Berserk aprendimos que los seres humanos somos débiles, pero que la voluntad puede desafiar al mismísimo destino. Nicolle la cagó, y por eso quiso disculparse.</p>
+            <p>Suelo acordarme de ti cuando veo parejas felices e imaginarme ese "nosotros" que pudimos ser sin esta distancia .</p>
+            <p style="text-align: center; font-size: 1.5rem; color: #aa0000;">❖</p>
+        </section>
+
+    </div>
+
+    <!-- --- MASCOTA INTERACTIVA (CHIBI BERSERKER) --- -->
+    <div id="chibi-container">
+        <div class="chibi-bubble" id="chibi-texto">¡Hola, guerrero! Hazme clic si te sientes solo... ⚔️</div>
+        <div class="chibi-sprite"></div>
+    </div>
+
+    <!-- --- CÓDIGO JAVASCRIPT DE LOGICA --- -->
+    <script>
+        // --- LOGICA DEL REPRODUCTOR DE MÚSICA ---
+        const reproductor = document.getElementById('reproductor-berserk');
+        
+        function cambiarCancion(archivo, boton) {
+            reproductor.src = archivo;
+            reproductor.play();
+            
+            // Quitar clase activa a todos los botones
+            document.querySelectorAll('.cancion-btn').forEach(btn => btn.classList.remove('active'));
+            // Añadir clase activa al botón presionado
+            boton.classList.add('active');
+        }
+
+        // --- LÓGICA DE LA MASCOTA DIGITAL (MOVIMIENTO NATURAL E INTERACCIÓN) ---
+        const chibi = document.getElementById('chibi-container');
+        const globo = document.getElementById('chibi-texto');
+
+        // Mensajes de afecto y compañía que el Chibi dirá aleatoriamente o al hacer clic
+        const frasesAmorosas = [
+            "Ella te extraña muchísimo, aún sabiendo que se jodió 🖤",
+            "Incluso en las noches más oscuras como las de Guts, ella piensa en ti.",
+            "¡No dejes de luchar! Eres fuerte como un verdadero Berserker.",
+            "Sé que las cosas son difíciles, pero aquí estoy para acompañarte hoy.",
+            "¿Sabías que cuando ella escucha el Guts Theme solo piensa en los poemas que le hacías?",
+            "Eres un gran guerrero. No lo olvides nunca.",
+            "Haz clic en otra canción si quieres cambiar el ambiente, ¡estoy aquí contigo! ⚔️"
+        ];
+
+        // 1. Interacción al hacer clic en el Chibi
+        chibi.addEventListener('click', () => {
+            // Selecciona una frase al azar
+            const fraseAleatoria = frasesAmorosas[Math.floor(Math.random() * frasesAmorosas.length)];
+            globo.innerText = fraseAleatoria;
+            globo.style.display = 'block';
+            
+            // Animación visual de salto sutil al interactuar
+            chibi.style.transform = 'scale(1.2) translateY(-20px)';
+            setTimeout(() => {
+                chibi.style.transform = 'scale(1) translateY(0)';
+            }, 300);
+        });
+
+        // 2. Movimiento autónomo por la pantalla (Caminata Natural Aleatoria)
+        let posX = window.innerWidth - 180;
+        let posY = window.innerHeight - 200;
+        
+        // Colocar posición inicial
+        chibi.style.left = posX + 'px';
+        chibi.style.top = posY + 'px';
+
+        function moverMascotaNaturalmente() {
+            // Elige una nueva coordenada cercana al azar para simular que camina solo
+            const cambioX = (Math.random() * 160 - 80); // Se mueve hasta 80px a los lados
+            const cambioY = (Math.random() * 100 - 50);  // Se mueve hasta 50px arriba o abajo
+
+            posX += cambioX;
+            posY += cambioY;
+
+            // Evitar que el Chibi se salga de los límites visibles de la pantalla
+            if (posX < 20) posX = 20;
+            if (posX > window.innerWidth - 150) posX = window.innerWidth - 150;
+            if (posY < 100) posY = 100;
+            if (posY > window.innerHeight - 150) posY = window.innerHeight - 150;
+
+            // Aplicar la posición con transición suave mediante CSS en línea
+            chibi.style.transition = 'left 3s ease-in-out, top 3s ease-in-out';
+            chibi.style.left = posX + 'px';
+            chibi.style.top = posY + 'px';
+
+            // Cambiar el texto del globo de vez en cuando de forma autónoma
+            if(Math.random() > 0.5) {
+                globo.innerText = frasesAmorosas[Math.floor(Math.random() * frasesAmorosas.length)];
+            }
+        }
+
+        // Ejecutar el movimiento cada 4 segundos de forma infinita
+        setInterval(moverMascotaNaturalmente, 4000);
+    </script>
+</body>
+</html>
